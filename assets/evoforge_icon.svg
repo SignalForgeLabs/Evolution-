@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    
+    <linearGradient id="chassisGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#222730" />
+      <stop offset="50%" stop-color="#16191F" />
+      <stop offset="100%" stop-color="#0E1014" />
+    </linearGradient>
+
+    
+    <linearGradient id="screenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#090B0E" />
+      <stop offset="100%" stop-color="#11151C" />
+    </linearGradient>
+
+    
+    <linearGradient id="bevelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4A5568" stop-opacity="0.7" />
+      <stop offset="50%" stop-color="#2D3440" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0.45" />
+    </linearGradient>
+
+    
+    <filter id="cyanGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    
+    <filter id="amberGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  
+  <rect x="20" y="20" width="472" height="472" rx="92" ry="92" fill="url(#chassisGrad)" stroke="url(#bevelGrad)" stroke-width="8" />
+
+  
+  <rect x="44" y="44" width="424" height="424" rx="70" ry="70" fill="none" stroke="#2D3440" stroke-width="2.5" opacity="0.8" />
+
+  
+  <g fill="#252B36" stroke="#3B4454" stroke-width="2">
+    <circle cx="84" cy="84" r="10" />
+    <circle cx="428" cy="84" r="10" />
+    <circle cx="84" cy="428" r="10" />
+    <circle cx="428" cy="428" r="10" />
+  </g>
+
+  
+  <rect x="76" y="108" width="360" height="224" rx="24" ry="24" fill="url(#screenGrad)" stroke="#2D3440" stroke-width="4" />
+
+  
+  <g stroke="#1E2530" stroke-width="1.5">
+    <line x1="78" y1="220" x2="434" y2="220" />
+    <line x1="256" y1="110" x2="256" y2="330" />
+    <line x1="166" y1="110" x2="166" y2="330" opacity="0.5" />
+    <line x1="346" y1="110" x2="346" y2="330" opacity="0.5" />
+  </g>
+
+  
+  <path d="M 96 220 C 136 125, 180 125, 220 220 C 260 315, 304 315, 344 220 C 374 150, 398 150, 416 220" fill="none" stroke="#FF9E00" stroke-width="11" stroke-linecap="round" filter="url(#amberGlow)" opacity="0.92" />
+
+  
+  <path d="M 96 220 L 122 220 L 122 162 L 154 162 L 154 278 L 186 278 L 186 144 L 222 144 L 222 296 L 256 296 L 256 176 L 290 176 L 290 264 L 324 264 L 324 148 L 360 148 L 360 284 L 392 284 L 392 220 L 416 220" fill="none" stroke="#00E5FF" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" filter="url(#cyanGlow)" />
+
+  
+  <g>
+    <circle cx="154" cy="378" r="14" fill="#00E5FF" filter="url(#cyanGlow)" />
+    <circle cx="222" cy="378" r="14" fill="#FF9E00" filter="url(#amberGlow)" />
+    <circle cx="290" cy="378" r="14" fill="#00E5FF" filter="url(#cyanGlow)" />
+    <circle cx="358" cy="378" r="14" fill="#FF9E00" filter="url(#amberGlow)" />
+  </g>
+
+  
+  <text x="256" y="442" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="30" font-weight="800" letter-spacing="5" fill="#D8DEE9">EVOLUTION POLY</text>
+</svg>

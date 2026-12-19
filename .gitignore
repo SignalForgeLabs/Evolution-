@@ -1,0 +1,15 @@
+# Build outputs & packaged artifacts
+build/
+dist/
+release_assets/
+compile_commands.json
+
+# External JUCE checkout (CI fetches via FetchContent)
+JUCE/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+*.user
+.vscode/
+.idea/
