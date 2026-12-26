@@ -198,6 +198,8 @@ struct EvolverVoice {
     // Stereo Curtis filter & Digital HPF (run at 2x oversampled rate)
     StereoCurtisFilter filter;
     OnePoleHPF hpfL, hpfR;
+    float lastHpfCutoff = -1.0f;
+    float lastFbDampCutoff = -1.0f;
 
     // Tuned Feedback delay lines (run at 2x oversampled rate)
     FractionalDelay<kTunedFbSize> fbDelayL, fbDelayR;
@@ -289,6 +291,8 @@ struct EvolverVoice {
         filter.reset();
         hpfL.reset();
         hpfR.reset();
+        lastHpfCutoff = -1.0f;
+        lastFbDampCutoff = -1.0f;
         fbDelayL.reset();
         fbDelayR.reset();
         fbDampL.reset();
@@ -493,8 +497,11 @@ private:
         fbAmtSmooth.setTargetValue(targetFbAmt);
         fbFreqSmooth.setTargetValue(targetFbFreq);
 
-        fbDampL.setCutoff(p.fbDamping, osSampleRate);
-        fbDampR.setCutoff(p.fbDamping, osSampleRate);
+        if (std::fabs(p.fbDamping - lastFbDampCutoff) > 0.05f) {
+            lastFbDampCutoff = p.fbDamping;
+            fbDampL.setCutoff(p.fbDamping, osSampleRate);
+            fbDampR.setCutoff(p.fbDamping, osSampleRate);
+        }
 
         // === 2x Oversampled Core Loop ===
         for (int s = 0; s < osSamples; ++s) {
@@ -532,8 +539,11 @@ private:
 
             StereoSample post = filter.process(pre, curCutoff, curSplit, curRes, p.flt4Pole);
 
-            hpfL.setCutoff(curHpf, osSampleRate);
-            hpfR.setCutoff(curHpf, osSampleRate);
+            if (std::fabs(curHpf - lastHpfCutoff) > 0.05f) {
+                lastHpfCutoff = curHpf;
+                hpfL.setCutoff(curHpf, osSampleRate);
+                hpfR.setCutoff(curHpf, osSampleRate);
+            }
             post.L = hpfL.process(post.L);
             post.R = hpfR.process(post.R);
 
